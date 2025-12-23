@@ -1,0 +1,334 @@
+[gd_scene load_steps=11 format=3 uid="uid://dbkxd3vbs7dec"]
+
+[ext_resource type="Script" uid="uid://cu38r3kfpv7jg" path="res://land_area.gd" id="1_04hb4"]
+[ext_resource type="Script" uid="uid://cctla8mhqtynb" path="res://island.gd" id="1_gljqa"]
+[ext_resource type="Script" uid="uid://dw1u7nldlheaj" path="res://dog.gd" id="2_fgmf3"]
+[ext_resource type="PackedScene" uid="uid://dr66y1w5d2sc0" path="res://sheep.tscn" id="3_gljqa"]
+[ext_resource type="Shader" uid="uid://b0bruq724alkd" path="res://BlackAndWhite.gdshader" id="5_04hb4"]
+[ext_resource type="AudioStream" uid="uid://doeaptujk63vx" path="res://dog-bark-sound-effect.mp3" id="5_gljqa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_04hb4"]
+size = Vector2(479, 431)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b4opu"]
+size = Vector2(245, 37.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gljqa"]
+size = Vector2(60, 55)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gljqa"]
+shader = ExtResource("5_04hb4")
+shader_parameter/rand_choose = 3
+
+[node name="Island" type="Node2D"]
+script = ExtResource("1_gljqa")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1181.0
+offset_bottom = 675.0
+color = Color(0.184314, 0.733333, 1, 1)
+
+[node name="Land" type="Node2D" parent="."]
+
+[node name="ColorRect2" type="ColorRect" parent="Land"]
+offset_left = 238.0
+offset_top = 136.0
+offset_right = 718.0
+offset_bottom = 562.0
+scale = Vector2(0.5, 0.5)
+color = Color(0.720421, 0.755868, 0.198949, 1)
+
+[node name="LandArea" type="Area2D" parent="Land/ColorRect2"]
+script = ExtResource("1_04hb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Land/ColorRect2/LandArea"]
+visible = false
+position = Vector2(238.5, 213.5)
+shape = SubResource("RectangleShape2D_04hb4")
+
+[node name="ColorRect3" type="ColorRect" parent="Land"]
+offset_left = 733.0
+offset_top = 410.0
+offset_right = 1213.0
+offset_bottom = 836.0
+scale = Vector2(0.5, 0.5)
+color = Color(0.743102, 0.85345, 0.309062, 1)
+
+[node name="LandArea" type="Area2D" parent="Land/ColorRect3"]
+script = ExtResource("1_04hb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Land/ColorRect3/LandArea"]
+position = Vector2(238.5, 213.5)
+shape = SubResource("RectangleShape2D_04hb4")
+
+[node name="ColorRect4" type="ColorRect" parent="Land"]
+offset_left = 722.0
+offset_top = 45.0
+offset_right = 1202.0
+offset_bottom = 471.0
+scale = Vector2(0.5, 0.5)
+color = Color(0, 0.806284, 0.44911, 1)
+
+[node name="LandArea" type="Area2D" parent="Land/ColorRect4"]
+script = ExtResource("1_04hb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Land/ColorRect4/LandArea"]
+position = Vector2(238.5, 213.5)
+shape = SubResource("RectangleShape2D_04hb4")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = 371.0
+offset_top = 129.0
+offset_right = 851.0
+offset_bottom = 555.0
+color = Color(0, 0.806284, 0.44911, 1)
+
+[node name="LandArea" type="Area2D" parent="ColorRect2"]
+script = ExtResource("1_04hb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect2/LandArea"]
+position = Vector2(238.5, 213.5)
+shape = SubResource("RectangleShape2D_04hb4")
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+offset_left = 565.0
+offset_top = 260.0
+offset_right = 615.0
+offset_bottom = 300.0
+color = Color(0.697043, 0.329957, 0.0601963, 1)
+
+[node name="BirthMarker" type="Marker2D" parent="ColorRect3"]
+unique_name_in_owner = true
+position = Vector2(25, 33)
+
+[node name="ColorRect4" type="ColorRect" parent="."]
+offset_left = 590.0
+offset_top = 231.0
+offset_right = 630.0
+offset_bottom = 271.0
+rotation = 0.785398
+color = Color(0.697043, 0.329957, 0.0601963, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="."]
+offset_left = 580.0
+offset_top = 270.0
+offset_right = 600.0
+offset_bottom = 300.0
+color = Color(0.121272, 0.0351227, 0.00178976, 1)
+
+[node name="sheeps" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="sheep" parent="sheeps" instance=ExtResource("3_gljqa")]
+position = Vector2(589, 295)
+
+[node name="sheep2" parent="sheeps" instance=ExtResource("3_gljqa")]
+position = Vector2(589, 295)
+
+[node name="sheep3" parent="sheeps" instance=ExtResource("3_gljqa")]
+position = Vector2(589, 295)
+
+[node name="sheep4" parent="sheeps" instance=ExtResource("3_gljqa")]
+position = Vector2(589, 295)
+
+[node name="Lives" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 185.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 40
+text = "Lives 3/3"
+
+[node name="fence" type="StaticBody2D" parent="."]
+position = Vector2(650, 529)
+scale = Vector2(0.4, 0.4)
+collision_layer = 2
+collision_mask = 3
+
+[node name="Line2D" type="Line2D" parent="fence"]
+position = Vector2(-535.775, -6.66666)
+scale = Vector2(0.206751, 0.733333)
+points = PackedVector2Array(-588.75, 19.3184, 596.25, 19.3184)
+width = 15.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Line2D2" type="Line2D" parent="fence"]
+position = Vector2(-535.775, -6.66666)
+scale = Vector2(0.206751, 0.733333)
+points = PackedVector2Array(-262.271, 46.5911, -262.271, -4.54529)
+width = 15.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Line2D3" type="Line2D" parent="fence"]
+position = Vector2(-422.5, -4.99995)
+scale = Vector2(0.206751, 0.733333)
+points = PackedVector2Array(-262.271, 46.5911, -262.271, 22.2431, -262.271, -4.54529)
+width = 15.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fence"]
+position = Vector2(-535, 8.75)
+shape = SubResource("RectangleShape2D_b4opu")
+
+[node name="fence2" type="StaticBody2D" parent="."]
+position = Vector2(395, 685)
+rotation = 1.5708
+scale = Vector2(0.4, 0.4)
+collision_layer = 2
+collision_mask = 3
+
+[node name="Line2D" type="Line2D" parent="fence2"]
+position = Vector2(-535.775, -6.66666)
+scale = Vector2(0.206751, 0.733333)
+points = PackedVector2Array(-588.75, 19.3184, 596.25, 19.3184)
+width = 15.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Line2D2" type="Line2D" parent="fence2"]
+position = Vector2(-535.775, -6.66666)
+scale = Vector2(0.206751, 0.733333)
+points = PackedVector2Array(-262.271, 46.5911, -262.271, -4.54529)
+width = 15.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Line2D3" type="Line2D" parent="fence2"]
+position = Vector2(-422.5, -4.99995)
+scale = Vector2(0.206751, 0.733333)
+points = PackedVector2Array(-262.271, 46.5911, -262.271, 22.2431, -262.271, -4.54529)
+width = 15.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fence2"]
+position = Vector2(-535, 8.75)
+shape = SubResource("RectangleShape2D_b4opu")
+
+[node name="dog" type="CharacterBody2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(581, 485)
+scale = Vector2(0.4, 0.4)
+collision_mask = 3
+script = ExtResource("2_fgmf3")
+
+[node name="ColorRect3" type="ColorRect" parent="dog"]
+offset_left = -30.0
+offset_top = -35.0
+offset_right = 40.0
+offset_bottom = 38.0
+color = Color(0.590514, 0.297945, 3.85046e-07, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dog"]
+position = Vector2(3.75018, -1.25)
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("RectangleShape2D_gljqa")
+
+[node name="roar1" type="ColorRect" parent="dog"]
+unique_name_in_owner = true
+visible = false
+offset_left = -65.0
+offset_top = -65.0
+offset_right = 63.0
+offset_bottom = 63.0
+color = Color(0.923993, 0, 0.0676862, 1)
+
+[node name="roar2" type="ColorRect" parent="dog"]
+unique_name_in_owner = true
+visible = false
+offset_left = -30.0
+offset_top = -100.0
+offset_right = 98.0
+offset_bottom = 28.0
+rotation = 0.523599
+scale = Vector2(1.2, 1.2)
+color = Color(0.92549, 0, 0.0666667, 0.8)
+
+[node name="roar3" type="ColorRect" parent="dog"]
+unique_name_in_owner = true
+visible = false
+offset_left = 35.0
+offset_top = -127.5
+offset_right = 163.0
+offset_bottom = 0.500008
+rotation = 1.0472
+scale = Vector2(1.4, 1.4)
+color = Color(0.92549, 0, 0.0666667, 0.568627)
+
+[node name="roar4" type="ColorRect" parent="dog"]
+unique_name_in_owner = true
+visible = false
+offset_left = 102.5
+offset_top = -102.5
+offset_right = 230.5
+offset_bottom = 25.5
+rotation = 1.5708
+scale = Vector2(1.6, 1.6)
+color = Color(0.92549, 0, 0.0666667, 0.490196)
+
+[node name="RoarSound" type="AudioStreamPlayer2D" parent="dog"]
+unique_name_in_owner = true
+stream = ExtResource("5_gljqa")
+
+[node name="Score2" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 66.0
+offset_right = 675.0
+offset_bottom = 133.0
+theme_override_font_sizes/font_size = 40
+text = "Score:"
+
+[node name="GameOver" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_right = 1172.0
+offset_bottom = 687.0
+
+[node name="Label" type="Label" parent="GameOver"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 388.0
+offset_right = 898.0
+offset_bottom = 455.0
+theme_override_colors/font_color = Color(0.150055, 0.744354, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Click SPACE to start again ^^"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="GameOver"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -68.0
+offset_top = 263.0
+offset_right = 583.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(3.27289e-06, 0.681076, 0.85849, 1)
+theme_override_font_sizes/font_size = 48
+text = "Your Score:"
+horizontal_alignment = 1
+
+[node name="HiScore" type="Label" parent="GameOver"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 409.0
+offset_top = 141.0
+offset_right = 1060.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(0.927194, 0.47944, 3.85046e-07, 1)
+theme_override_font_sizes/font_size = 48
+text = "High Score:"
+horizontal_alignment = 1
+
+[node name="GrayRect" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_gljqa")
+offset_right = 1207.0
+offset_bottom = 688.0
+
+[connection signal="body_entered" from="Land/ColorRect2/LandArea" to="Land/ColorRect2/LandArea" method="_on_body_entered"]
+[connection signal="body_exited" from="Land/ColorRect2/LandArea" to="Land/ColorRect2/LandArea" method="_on_body_exited"]
+[connection signal="body_entered" from="Land/ColorRect3/LandArea" to="Land/ColorRect3/LandArea" method="_on_body_entered"]
+[connection signal="body_exited" from="Land/ColorRect3/LandArea" to="Land/ColorRect3/LandArea" method="_on_body_exited"]
+[connection signal="body_entered" from="Land/ColorRect4/LandArea" to="Land/ColorRect4/LandArea" method="_on_body_entered"]
+[connection signal="body_exited" from="Land/ColorRect4/LandArea" to="Land/ColorRect4/LandArea" method="_on_body_exited"]
+[connection signal="body_entered" from="ColorRect2/LandArea" to="ColorRect2/LandArea" method="_on_body_entered"]
+[connection signal="body_exited" from="ColorRect2/LandArea" to="ColorRect2/LandArea" method="_on_body_exited"]
